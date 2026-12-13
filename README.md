@@ -1,19 +1,10 @@
 # Eltek Flatpack2 HE 2000W — Adjustable Power Supply / Battery Charger
 
+![Assembled Eltek Flatpack2 HE 2000W Adjustable Power Supply](./images/modules/assembled.jpg)
+
 A project to convert an **Eltek Flatpack2 HE 2000W** (48V) server rectifier into a compact adjustable benchtop power supply and battery charger with CAN-bus control based on the **ESP32-C3 SuperMini**.
 
 > ⚠️ **Warning / Safety:** This device operates with hazardous AC mains voltage (~230V AC) and high DC output currents (up to ~37.4A DC). Perform all wiring and assembly with power disconnected and follow proper electrical safety precautions.
-
----
-
-## 📸 Photos & Assembly Process
-
-> _Work in progress — photos of the finished build and step-by-step assembly will be added later._
-
-<!--
-Example after adding photos to images/:
-![Finished unit](./images/result.jpg)
--->
 
 ---
 
@@ -37,7 +28,7 @@ Example after adding photos to images/:
   - [`FP2_Button.stl`](./3d_models/FP2_Button.stl) — button / cap
 - [`Esp32C3_SuperMini_Can_Display_FP2_Controller/`](./Esp32C3_SuperMini_Can_Display_FP2_Controller/) — **Arduino IDE** firmware:
   - [`Esp32C3_SuperMini_Can_Display_FP2_Controller.ino`](./Esp32C3_SuperMini_Can_Display_FP2_Controller/Esp32C3_SuperMini_Can_Display_FP2_Controller.ino)
-- _**PlatformIO** firmware — to be added later._
+- [`PlatformIO/`](./PlatformIO/) — **PlatformIO** project. Its entry point includes the Arduino sketch, so both workflows build the same firmware source.
 
 ---
 
@@ -109,10 +100,14 @@ Printable files are located in [`3d_models/`](./3d_models/):
 
 ### Assembly Sequence
 
+![Pre-assembly layout inside the rear cover](./images/modules/pre-assembly.jpg)
+
+> 💡 **Note:** Assembly requires care and patience due to the compact enclosure. The boards/modules can be secured inside the rear cover using double-sided tape and/or hot glue.
+
 1. Solder and test the circuit on the bench before installing it into the rear cover.
 2. Install the 3D-printed buttons (`FP2_Button.stl`) and the **PG9** cable gland into the rear cover (`FP2_Case.stl`).
 3. Mount the OLED display module into the rear cover using **3× M3 × 6 mm** screws.
-4. Install and secure the remaining modules inside the rear cover using hot glue or sealant.
+4. Install and secure the remaining modules inside the rear cover using double-sided tape and/or hot glue (or sealant).
 5. Route the wires and install the **XT-60** connector into the enclosure, then solder them to the terminal board.
 6. Snap the rear cover onto the Flatpack2 PSU using the built-in latches.
 
@@ -127,4 +122,10 @@ Printable files are located in [`3d_models/`](./3d_models/):
 4. Upload the sketch to the board.
 
 ### PlatformIO
-> _PlatformIO project configuration and build instructions will be added later._
+1. Open the [`PlatformIO/`](./PlatformIO/) folder as a project in VS Code with the PlatformIO IDE extension installed.
+2. Connect the ESP32-C3 SuperMini over USB.
+3. Build the firmware with **PlatformIO: Build** or run `pio run` from the `PlatformIO` directory.
+4. Upload it with **PlatformIO: Upload** or run `pio run --target upload`. If needed, specify the serial port with `upload_port` in `platformio.ini` or the command line.
+5. Open the Serial Monitor at **115200 baud** with **PlatformIO: Monitor** or run `pio device monitor`.
+
+The PlatformIO environment targets the **Nologo ESP32-C3 SuperMini** board, enables USB CDC on boot, and installs the **U8g2** dependency automatically. The firmware source remains the same `.ino` file used by Arduino IDE.
