@@ -94,6 +94,8 @@ Printable files are located in [`3d_models/`](./3d_models/):
 - [`FP2_Case.stl`](./3d_models/FP2_Case.stl) — rear cover / enclosure
 - [`FP2_Button.stl`](./3d_models/FP2_Button.stl) — button cap
 
+![3D model preview of the rear cover and button](./images/3d-models.jpg)
+
 - **Mounting hardware:** 3× **M3 × 6 mm** screws are required to mount the OLED display module into the rear cover.
 
 > _Recommended filament (PETG/ABS/ASA), infill, and print orientation notes will be added later._
